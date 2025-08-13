@@ -67,6 +67,8 @@ AUTHENTICATION_BACKENDS = [
 SITE_ID = int(os.environ.get('SITE_ID', '1'))
 
 # Social account providers
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {
