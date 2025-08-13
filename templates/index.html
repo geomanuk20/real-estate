@@ -176,83 +176,36 @@
         </div>
     </section>
 
-    <section class="premium-properties">
-        <h3 class="premium-h3">Trending Property Listings in Kerala</h3>
-        <p class="premium-text">Select your matching property from the premium property Listings and get in touch with the property owner directly.</p>
-        
-        <div class="slider-container" id="slider2">
-            <button class="slider-btn prev">&lt;</button>
-            <div class="slider">
-                <!-- Card 1 -->
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Traditional Kerala Home" class="card-img">
-                    <div class="card-content">
-                        <h4 class="card-title">Traditional Kerala Home</h4>
-                        <div class="card-price">₹85,00,000</div>
-                        <p class="card-desc">3 Beds, 2 Baths, 2200 sqft with courtyard and wooden architecture.</p>
-                        
-                    </div>
-                </div>
-                
-                <!-- Card 2 -->
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Backwater Villa" class="card-img">
-                    <div class="card-content">
-                        <h4 class="card-title">Backwater Villa</h4>
-                        <div class="card-price">₹1,20,00,000</div>
-                        <p class="card-desc">4 Beds, 3 Baths, direct backwater access with private dock.</p>
-                        
-                    </div>
-                </div>
-                
-                <!-- Card 3 -->
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Hill Station Bungalow" class="card-img">
-                    <div class="card-content">
-                        <h4 class="card-title">Hill Station Bungalow</h4>
-                        <div class="card-price">₹95,00,000</div>
-                        <p class="card-desc">3 Beds, 2 Baths, 1800 sqft in Munnar with tea garden views.</p>
-                        
-                    </div>
-                </div>
-                
-                <!-- Card 4 -->
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Beachfront Villa" class="card-img">
-                    <div class="card-content">
-                        <h4 class="card-title">Beachfront Villa</h4>
-                        <div class="card-price">₹2,50,00,000</div>
-                        <p class="card-desc">5 Beds, 4 Baths, 3500 sqft in Kovalam with private beach.</p>
-                        
-                    </div>
-                </div>
-                
-                <!-- Card 5 -->
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Heritage Mansion" class="card-img">
-                    <div class="card-content">
-                        <h4 class="card-title">Heritage Mansion</h4>
-                        <div class="card-price">₹3,80,00,000</div>
-                        <p class="card-desc">8 Beds, 6 Baths, 8000 sqft restored colonial-era property.</p>
-                        
-                    </div>
-                </div>
-                
-                <!-- Card 6 -->
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Modern Apartment" class="card-img">
-                    <div class="card-content">
-                        <h4 class="card-title">Modern Apartment</h4>
-                        <div class="card-price">₹65,00,000</div>
-                        <p class="card-desc">2 Beds, 2 Baths, 1200 sqft in Kochi with city views.</p>
-                        
-                    </div>
+   <section class="premium-properties">
+    <h3 class="premium-h3">Your Property Listings</h3>
+    <p class="premium-text">Manage your property listings below.</p>
+    
+    <div class="slider-container" id="slider2">
+        <button class="slider-btn prev">&lt;</button>
+        <div class="slider">
+            {% for property in properties %}
+            <!-- Dynamic Cards from Database -->
+            <div class="card">
+                 {% if property.image1 %}
+                            <img src="{{ property.image1.url }}" alt="{{ property.title }}" class="card-img">
+                        {% else %}
+                            <img src="{% static 'img/default-property.jpg' %}" alt="Default Property Image" class="card-img">
+                        {% endif %}
+                <div class="card-content">
+                    <h3 class="property-title"><a style="text-decoration: none; color: #333;" href="{% url 'propertyoverview' property.id %}">{{ property.title|default:"Untitled Property" }}</a></h3>
+                    <div class="card-price">₹{{ property.price_range }}</div>
+                    <p class="card-desc">{{ property.bedrooms }} Beds, {{ property.bathrooms }} Baths, {{ property.area }} sqft {% if property.description %}{{ property.description }}{% endif %}</p>
                 </div>
             </div>
-            <button class="slider-btn next">&gt;</button>
+            {% empty %}
+            <div class="no-properties">
+                <p>You haven't listed any properties yet.</p>
+            </div>
+            {% endfor %}
         </div>
-    </section>
-
+        <button class="slider-btn next">&gt;</button>
+    </div>
+</section>
 
     
 <section class="premium-properties">

@@ -16,7 +16,8 @@ from django.urls import reverse
 User = get_user_model()
 
 def home(request):
-    return render(request, 'index.html')
+    user_properties = Property.objects.filter(user=request.user)
+    return render(request, 'index.html', {'properties': user_properties})
 
 def signup_view(request):
     if request.method == 'POST':

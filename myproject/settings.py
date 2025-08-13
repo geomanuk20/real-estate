@@ -64,8 +64,8 @@ SITE_ID = 1
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {
-            'client_id': os.environ.get('GOOGLE_OAUTH_CLIENT_ID'),
-            'secret': os.environ.get('GOOGLE_OAUTH_CLIENT_SECRET'),
+            'client_id': '980990161942-en1ueuha6kb7c4oud85qfl2kbj2ekuv0.apps.googleusercontent.com',
+            'secret': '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',
             'key': ''
         },
         'SCOPE': ['profile', 'email'],
@@ -89,9 +89,9 @@ import cloudinary.api
 import cloudinary
 
 cloudinary.config(
-  cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME'),
-  api_key=os.environ.get('CLOUDINARY_API_KEY'),
-  api_secret=os.environ.get('CLOUDINARY_API_SECRET')
+  cloud_name = 'dja3cpn2i',
+  api_key = '291111473937511',
+  api_secret = 'skO6ooB046EQt3db4kvQvADwhFU'
 )
 
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
@@ -131,15 +131,14 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Database
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME'),
-        'USER': os.environ.get('DB_USER'),
-        'PASSWORD': os.environ.get('DB_PASSWORD'),
-        'HOST': os.environ.get('DB_HOST'),
-        'PORT': os.environ.get('DB_PORT'),
+        'NAME': 'hanover',
+        'USER': 'postgres',
+        'PASSWORD':'Amazon@1549',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
@@ -220,5 +219,5 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
+EMAIL_HOST_USER = 'geomanuk20@gmail.com'
+EMAIL_HOST_PASSWORD = 'mrqa qxrf txao krit'
