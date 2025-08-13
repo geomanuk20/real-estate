@@ -16,7 +16,11 @@ from django.urls import reverse
 User = get_user_model()
 
 def home(request):
-    user_properties = Property.objects.filter(user=request.user)
+    if request.user.is_authenticated:
+        user_properties = Property.objects.filter(user=request.user)
+    else:
+        user_properties = Property.objects.all()  # or a public subset
+
     return render(request, 'index.html', {'properties': user_properties})
 
 def signup_view(request):
@@ -123,12 +127,18 @@ def testimonials(request):
     return render(request, 'testimonials.html')
 
 def propertysale(request):
-    user_properties = Property.objects.filter(user=request.user, transaction_type='sale')
+    if request.user.is_authenticated:
+        user_properties = Property.objects.filter(user=request.user, transaction_type='sale')
+    else:
+        user_properties = Property.objects.filter(transaction_type='sale')  # Show all sale listings
+
     return render(request, 'propertysale.html', {'properties': user_properties})
 
 def propertyRent(request):
-    # Assuming you have a Property model with a 'for_rent' field
-    user_properties = Property.objects.filter(user=request.user, transaction_type='rent')
+    if request.user.is_authenticated:
+        user_properties = Property.objects.filter(user=request.user, transaction_type='rent')
+    else:
+        user_properties = Property.objects.filter(transaction_type='rent')  # Show all sale listings
     return render(request, 'propertyRent.html',{ 'properties': user_properties })
 
 def propertyPremium(request):
